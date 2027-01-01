@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Hierarchical Multi-Krum credited-weight guard counterexample and Chernoff repair"
+  description: >-
+    Machine-checked counterexample showing that a recursive credited-weight
+    honest-majority guard for hierarchical federated-learning aggregation
+    does not compose: the root guard passes on a five-leaf tree that is 60%
+    Byzantine. The corrected actual-count predicate does compose, and an
+    exact rational Chernoff bound controls committee guard failure in an
+    i.i.d. Bernoulli model, with a deployment-scale instance bounding the
+    model probability that any of 200 committees of 50,000 reaches the
+    Multi-Krum precondition threshold at p = 1/10 by 400/10^1000.
+  authors:
+    - name: "Ryan Williams"
+      orcid: "0009-0005-1126-7004"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Ryan Williams"
+      orcid: "0009-0005-1126-7004"
+
+# This repository is the substantive proof development for the registered
+# statements: the definitions and proofs are ported in full into
+# Solution.lean from the author's Sovereign-Mohawk-Proto formalization
+# (commit f82edc86a26ccbbb77a1bfb029ad7ea514854934), not a thin wrapper
+# around an external development.
+
+classification:
+  arxiv: ["cs.DS", "cs.LO"]
+  msc2020: ["68Q60", "60C05", "68T05", "03B35"]
+
+sources:
+  - title: "Deterministic Hierarchical Multi-Krum Composition Is False: A Machine-Checked Counterexample and a Probabilistic Repair — The Credited-Weight Guard Does Not Compose"
+    authors:
+      - "Ryan Williams"
+    id: "hexagon:2701.00815v1"
+    type: "paper"
+    location: "https://hexagonmath.org/2701.00815v1"
+    relationship: "formalizes"
+    note: "Published Jan 1, 2027. This repository registers the Lean formalization of the paper's counterexample, corrected composition theorem, Chernoff bound, and deployment-scale guard-failure bound."
+    license: "CC BY 4.0"
+    author_endorsement: "participated"
+  - title: "Sovereign-Mohawk-Proto Lean formalization (Theorem1BFT.lean, ProtocolSafety.lean, Theorem4ChernoffBounds.lean)"
+    authors:
+      - "Ryan Williams"
+    id: "https://github.com/rwilliamspbg-ops/Sovereign-Mohawk-Proto/commit/f82edc86a26ccbbb77a1bfb029ad7ea514854934"
+    type: "formalization"
+    location: "https://github.com/rwilliamspbg-ops/Sovereign-Mohawk-Proto"
+    relationship: "adapts"
+    note: "Original development at the pinned commit, Lean v4.30.0-rc2. Ported here to Lean/Mathlib v4.37.1 with module headers and a renamed namespace; statements unchanged. Auxiliary union bound renamed from theorem4_union_bound to union_bound."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the five-leaf credited-weight counterexample
+    (hierarchical_composition_counterexample; child B fails locally, the
+    root guard passes, 3 of 5 leaves Byzantine — not a claim that every
+    tier passes), composition of the actual-count predicate
+    (HTree.fractionSafe_node_of_forall), the exact rational Chernoff tail
+    bound (binomialTail_le_chernoffBoundZ), and the deployment-scale
+    guard-failure bound (multikrum_guard_failure_deployment_scale,
+    400/10^1000). Not formalized here: hypergeometric sampling without
+    replacement, VRF committee assignment, adaptive corruption, Sybil
+    resistance, Multi-Krum selection safety, and any Go runtime
+    correspondence. The probabilistic bounds are conditional on the
+    i.i.d. Bernoulli(p) model and are not deployment guarantees.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "hierarchical_composition_counterexample"
+    - "HTree.fractionSafe_node_of_forall"
+    - "binomialTail_le_chernoffBoundZ"
+    - "multikrum_guard_failure_deployment_scale"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse"]
+      framework: "Muse"
+      tool_setup: "AI assistance (Muse) for porting the author's Lean development into this standalone repository, claim checking, and metadata preparation. Theorem statements checked against the pinned source commit."
+      cost:
+        wall_time: "under one day for the port"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "Port minimal definitions/theorems faithfully; do not weaken statements; disclose model limits."
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Author designed the model, counterexample, and bounds, and attests to the submission personally."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    Human author with AI assistance. The author understands the statements
+    and takes responsibility; submission attestations are the author's
+    personally.
+
+fidelity:
+  divergences: >-
+    Statements are unchanged from the pinned source commit. Namespace
+    renamed LeanFormalization to MultiKrumCounterexample; module headers
+    and public section added; toolchain ported Lean v4.30.0-rc2 to
+    v4.37.1 (Palomar requires v4.35.0-rc2 or later). The source's mutual
+    HTree counting definitions are replaced by equivalent structural-
+    recursor definitions (totalAndSafeWeight pair), because Comparator
+    cannot compare mutual-definition auxiliaries across modules; values
+    are identical and the counterexample still checks by decide. Imports
+    narrowed from all of Mathlib to the needed modules. Known limits: the
+    counterexample disproves composition only for the credited-weight /
+    binary-gate guard as formalized; the actual-count predicate composes
+    but a runtime generally cannot observe Byzantine counts; probabilistic
+    bounds assume i.i.d. Bernoulli(p) labeling, not sampling without
+    replacement, adaptive corruption, or Sybil attacks; committee sizes
+    are theorem parameters, not deployment evidence; selection safety is
+    not settled.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Author self-review against the pinned source commit and the Hexagon
+    paper. The broader Sovereign-Mohawk-Proto formalization received an
+    independent scoped review (Junhao Chen, Dec 28, 2026; findings F1-F4
+    closed Dec 29, 2026), which was not a certification and did not
+    specifically re-review this port.
+
+alignment:
+  namespace: "MultiKrumCounterexample"
+  statements:
+    - source: "Hexagon paper: five-leaf counterexample, root guard passes with 60% Byzantine leaves"
+      lean: "MultiKrumCounterexample.hierarchical_composition_counterexample"
+      module: "Challenge"
+      status: "proved"
+      note: "Child B fails its local check; the disproved claim is root credited-weight safety implying a global honest majority."
+    - source: "Hexagon paper: actual-count predicate composes deterministically"
+      lean: "MultiKrumCounterexample.HTree.fractionSafe_node_of_forall"
+      module: "Challenge"
+      status: "proved"
+      note: "Nonempty-children hypothesis; counts are not runtime-observable."
+    - source: "Hexagon paper: exact rational Chernoff bound for committee guard failure"
+      lean: "MultiKrumCounterexample.binomialTail_le_chernoffBoundZ"
+      module: "Challenge"
+      status: "proved"
+      note: "i.i.d. Bernoulli(p) model, any rational base z >= 1."
+    - source: "Hexagon paper: 200 committees of 50,000 at p = 1/10, any-committee threshold probability at most 400/10^1000"
+      lean: "MultiKrumCounterexample.multikrum_guard_failure_deployment_scale"
+      module: "Challenge"
+      status: "proved"
+      note: "Threshold guardThreshold 50000 = 24999, the Multi-Krum n > 2f + 2 precondition failure point. Model-conditional."
+
+acknowledgements: "Lean 4 and Mathlib. Ported from the author's Sovereign-Mohawk-Proto formalization."
