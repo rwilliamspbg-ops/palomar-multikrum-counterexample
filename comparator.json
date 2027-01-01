@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MultiKrumCounterexample.hierarchical_composition_counterexample",
+    "MultiKrumCounterexample.HTree.fractionSafe_node_of_forall",
+    "MultiKrumCounterexample.binomialTail_le_chernoffBoundZ",
+    "MultiKrumCounterexample.multikrum_guard_failure_deployment_scale"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
